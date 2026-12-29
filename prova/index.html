@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Consulente360, versione di prova</title>
+<style>
+  /* Stessi colori del programma: chi scarica ritrova la fascia gialla dei dati inventati al primo avvio. */
+  :root { --inchiostro: #161b26; --tenue: #5d6575; --filo: #e3e6ec; --blu: #2541b2; --evidenziatore: #ffd84d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--inchiostro); background: #fff; font: 17px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+  header { background: var(--evidenziatore); padding: 56px 24px 48px; }
+  header > div, main { max-width: 632px; margin-inline: auto; }
+  main { box-sizing: content-box; padding: 8px 24px 80px; }
+  h1 { margin-block: 0 8px; font: 650 clamp(30px, 6vw, 44px)/1.1 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; letter-spacing: -.02em; }
+  header p { margin-block: 0; }
+  .scarica { display: inline-block; margin-top: 24px; padding: 13px 22px; border-radius: 6px; background: var(--blu); color: #fff; font-weight: 600; text-decoration: none; }
+  .scarica:hover { background: #1b3190; }
+  :focus-visible { outline: 3px solid var(--inchiostro); outline-offset: 3px; }
+  h2 { margin: 40px 0 4px; font-size: 21px; line-height: 1.3; }
+  p { margin: 8px 0; }
+  ol { margin: 0; padding: 0; list-style: none; counter-reset: passo; }
+  ol > li { position: relative; padding-left: 52px; counter-increment: passo; }
+  ol > li::before { content: counter(passo); position: absolute; left: 0; top: -2px; width: 34px; height: 34px; border-radius: 6px; background: var(--evidenziatore); font-weight: 650; font-size: 18px; line-height: 34px; text-align: center; }
+  details { border-top: 1px solid var(--filo); }
+  details:last-of-type { border-bottom: 1px solid var(--filo); }
+  summary { padding: 14px 0; font-weight: 600; cursor: pointer; }
+  details p { margin: 0 0 14px; }
+</style>
+</head>
+<body>
+<header><div>
+  <h1>Installa Consulente360</h1>
+  <p>Serve Windows 10 o 11 a 64 bit e il codice ricevuto con questo link.</p>
+  <a class="scarica" href="Consulente360-Setup.exe" download>Scarica il programma</a>
+</div></header>
+<main>
+  <ol>
+    <li><h2>Conserva il file</h2>
+      <p>Il browser può avvisare che il file non viene scaricato spesso. Apri l'elenco dei download, poi il menu accanto al file, e scegli di conservarlo.</p></li>
+    <li><h2>Supera l'avviso di Windows</h2>
+      <p>Apri il file. Se compare «PC protetto da Windows», premi «Ulteriori informazioni» e poi «Esegui comunque».</p>
+      <p>L'avviso compare perché questa versione di prova non ha ancora una firma digitale.</p></li>
+    <li><h2>Scrivi il codice e il nome dello studio</h2>
+      <p>Il codice va scritto con i trattini. L'elenco dei clienti si può saltare. Per il backup scegli un disco esterno o una cartella di rete.</p></li>
+    <li><h2>Segui il percorso guidato</h2>
+      <p>Al primo avvio premi «Inizia il percorso»: quattro passi su dati inventati. Per ogni dubbio c'è «Aiuto», in basso a sinistra.</p></li>
+  </ol>
+
+  <h2>Se qualcosa non va</h2>
+  <details><summary>Non c'è «Esegui comunque»</summary>
+    <p>Su alcuni PC con Windows 11 è attivo il Controllo intelligente delle app, che blocca i programmi senza firma e non ammette eccezioni. Non disattivarlo per noi: scrivi a chi ti ha mandato il link, oppure usa un altro PC.</p></details>
+  <details><summary>L'antivirus o il PC dello studio blocca il file</summary>
+    <p>Chiedi a chi gestisce i computer dello studio. Il programma si installa solo per il tuo utente e non chiede diritti di amministratore.</p></details>
+  <details><summary>Dove finiscono i dati?</summary>
+    <p>Sul tuo PC, nella cartella Consulente360 del tuo utente. Il programma non li manda fuori. Se scegli un backup, la copia va dove hai indicato.</p></details>
+  <details><summary>Come aggiorno o tolgo il programma?</summary>
+    <p>Per aggiornare, scarica ed esegui il file nuovo. Per toglierlo, usa le impostazioni di Windows. In entrambi i casi i dati restano.</p></details>
+</main>
+</body>
+</html>
