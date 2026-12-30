@@ -30,7 +30,22 @@
   }
   function bottone(testo, classe, fai) { const b = el('button', classe, testo); b.type = 'button'; b.onclick = fai; return b; }
 
+  // Fogli da prendere: vibrano finché nessuno li tocca, la freccia sta sul primo disponibile.
+  function invita() {
+    const box = $('fogli');
+    box.classList.remove('invito');
+    void box.offsetWidth; // riavvia l'animazione
+    box.classList.add('invito');
+    const primo = fogli.find(f => !f.classList.contains('usato'));
+    fogli.forEach(f => f.parentElement.classList.toggle('prossimo', f === primo));
+  }
+  function zitti() {
+    $('fogli').classList.remove('invito');
+    fogli.forEach(f => f.parentElement.classList.remove('prossimo'));
+  }
+
   function posa(n) {
+    zitti();
     const caso = CASI[n];
     fogli[n].classList.add('usato');
     fogli.forEach(f => { f.disabled = true; });
@@ -54,6 +69,7 @@
     if (restano.length) {
       scrivi('Segnato.', restano.length === 2 ? 'Restano due fogli.' : 'Resta un foglio.');
       azioni.replaceChildren();
+      invita();
       restano[0].focus({ preventScroll: true });
       if (restano[0].getBoundingClientRect().top < 0) $('fogli').scrollIntoView({ block: 'start', behavior: 'smooth' });
       return;
@@ -70,6 +86,7 @@
     fogli.forEach(f => { f.disabled = false; f.classList.remove('usato'); });
     scrivi('', 'Trascina un foglio sul calendario, o toccalo.');
     azioni.replaceChildren();
+    invita();
   }
 
   // Col mouse si trascina; col dito si tocca, così la pagina continua a scorrere.
@@ -82,13 +99,16 @@
       if (!da) return;
       const x = e.clientX - da[0], y = e.clientY - da[1];
       if (!mosso && Math.hypot(x, y) < 6) return;
+      if (!mosso) zitti();
       mosso = true;
       f.classList.add('mano');
       f.style.transform = `translate(${x}px, ${y}px) rotate(2deg)`;
       calendario.classList.toggle('sopra', sopra(e));
     });
-    f.addEventListener('pointerup', e => { if (!da) return; const dentro = mosso && sopra(e); lascia(); if (dentro) posa(n); });
+    f.addEventListener('pointerup', e => { if (!da) return; const dentro = mosso && sopra(e); lascia(); if (dentro) posa(n); else if (mosso) invita(); });
     f.addEventListener('pointercancel', lascia);
     f.addEventListener('click', () => { if (!mosso && !f.disabled) posa(n); mosso = false; });
   });
+
+  invita();
 }

@@ -32,21 +32,33 @@ img { display: block; max-width: 100%; height: auto; }
 .fogli { display: grid; gap: 10px; margin-top: 24px; }
 .posto { border-radius: 4px; }
 .posto:has(.usato) { outline: 1.5px dashed rgb(255 255 255 / .45); outline-offset: -2px; }
-.foglio { display: block; width: 100%; padding: 11px 18px 12px; border: 0; border-radius: 4px; background: #fff; color: var(--ink); font: inherit; text-align: left; cursor: grab; box-shadow: 0 1px 0 #c9d0e6, 0 10px 24px -12px rgb(8 16 60 / .7); transition: transform .18s, opacity .18s; user-select: none; }
+.foglio { position: relative; display: block; width: 100%; padding: 11px 44px 12px 18px; border: 0; border-radius: 4px; background: #fff; color: var(--ink); font: inherit; text-align: left; cursor: grab; box-shadow: 0 1px 0 #c9d0e6, 0 10px 24px -12px rgb(8 16 60 / .7); transition: transform .18s, opacity .18s; user-select: none; }
 .posto:nth-child(1) .foglio { transform: rotate(-1.1deg); }
 .posto:nth-child(2) .foglio { transform: rotate(.7deg) translateX(8px); }
 .posto:nth-child(3) .foglio { transform: rotate(-.4deg) translateX(-3px); }
 .posto .foglio:hover:enabled { transform: translateY(-3px); }
 .foglio b { display: block; font-weight: 700; font-size: 18px; }
 .foglio span { display: block; margin-top: 3px; font-size: 16px; line-height: 1.6; }
-.foglio mark { background: var(--giallo); color: inherit; padding: 1px 4px; border-radius: 2px; }
+.foglio mark { background: var(--giallo); color: inherit; padding: 1px 4px; border-radius: 2px; white-space: nowrap; }
 .foglio:disabled { cursor: default; opacity: .5; color: var(--ink); }
 .foglio.usato { opacity: 0; visibility: hidden; }
 .foglio.mano { position: relative; z-index: 9; cursor: grabbing; transition: none; pointer-events: none; opacity: 1; }
 
+/* invito: i fogli vibrano, una freccia indica il calendario, passandoci sopra il calendario si prepara */
+.posto { position: relative; }
+.foglio::after { content: ""; position: absolute; right: 16px; top: 50%; width: 14px; height: 28px; margin-top: -14px; background: radial-gradient(circle, #8a92a3 1.8px, transparent 2.2px) 0 0 / 7px 7px; }
+.posto .foglio:hover:enabled::after { background-image: radial-gradient(circle, var(--blu) 1.8px, transparent 2.2px); }
+.invito .posto:not(:has(.usato)) { animation: vibra 3.6s 1.2s 6 both; }
+.invito .posto:nth-child(2) { animation-delay: 1.35s !important; }
+.invito .posto:nth-child(3) { animation-delay: 1.5s !important; }
+.posto:hover { animation-play-state: paused; }
+@keyframes vibra { 0%, 16%, 100% { transform: none; } 2%, 6%, 10% { transform: translateX(5px) rotate(.7deg); } 4%, 8%, 12% { transform: translateX(-3px) rotate(-.7deg); } }
+.prossimo::after { content: ""; position: absolute; left: calc(100% + 5px); top: 50%; width: calc(clamp(28px, 4vw, 64px) - 14px); height: 30px; margin-top: -15px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 30' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 20C12 9 24 8 37 14M28 5l9.500 9L26 21'/%3E%3C/svg%3E") center / contain no-repeat; pointer-events: none; }
+.prova:has(.foglio:hover:enabled) .calendario { outline: 3px dashed #fff; outline-offset: 5px; }
+.prova .calendario.sopra { outline: 4px solid var(--giallo); outline-offset: 0; }
+
 /* il calendario */
 .calendario { border-radius: 6px; background: #fff; color: var(--ink); box-shadow: 0 30px 60px -30px rgb(8 16 60 / .8); overflow: hidden; }
-.calendario.sopra { outline: 4px solid var(--giallo); }
 .mese { padding: 18px 20px 12px; font-weight: 750; font-stretch: 88%; font-size: clamp(26px, 2.8vw, 38px); line-height: 1; letter-spacing: -.02em; }
 .griglia { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
 .griglia > li { min-height: 86px; padding: 6px 5px 5px; border-top: 1px solid var(--filo); border-left: 1px solid var(--filo); }
@@ -100,11 +112,13 @@ footer img { width: 132px; margin-right: auto; }
 .testo h1 { font-size: clamp(36px, 6vw, 56px); margin-bottom: 24px; }
 .testo h2 { margin: 32px 0 6px; font-size: 22px; letter-spacing: 0; }
 
+@media (max-width: 1100px) { .segno { font-size: 12px; font-stretch: 72%; } }
 @media (max-width: 900px) {
   .prova { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .prova .sotto { margin-top: 12px; font-size: 18px; }
   .fogli { margin-top: 20px; gap: 8px; }
-  .foglio { padding: 10px 14px; }
+  .foglio { padding: 10px 40px 10px 14px; }
+  .prossimo::after { display: none; }
   .nota { grid-column: 1; margin-top: -10px; }
   .scrivanie, .ora { grid-template-columns: minmax(0, 1fr); }
 }
@@ -121,5 +135,9 @@ footer img { width: 132px; margin-right: auto; }
   .segno + .segno:not(.guaio), .segno:has(+ .guaio) { display: none; }
   .fisso { background: var(--filo); }
   .esito { min-height: 164px; padding: 14px; flex-direction: column; align-items: stretch; gap: 12px; }
+}
+@media (pointer: coarse) {
+  .foglio::after { content: "tocca"; top: 10px; right: 14px; width: auto; height: auto; margin-top: 0; background: none !important; color: var(--blu); font-size: 15px; font-weight: 650; }
+  .foglio { padding-right: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
