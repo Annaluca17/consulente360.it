@@ -96,9 +96,9 @@ img { display: block; max-width: 100%; height: auto; }
 .scrivanie { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); gap: 28px; }
 .scrivanie a { display: flex; flex-direction: column; text-decoration: none; }
 .scrivanie a:first-child { grid-row: span 2; }
-.scrivanie img { width: 100%; border: 1px solid var(--filo); border-radius: 8px; transition: border-color .15s; }
+.scrivanie img { width: 100%; border-radius: 8px; }
 
-.scrivanie a:hover img { border-color: var(--blu); }
+.scrivanie a:hover b { text-decoration: underline; }
 .scrivanie span { padding-top: 10px; }
 .scrivanie b { font-weight: 700; }
 
