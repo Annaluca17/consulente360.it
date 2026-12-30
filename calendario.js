@@ -1,6 +1,7 @@
 // Date ricavate con Consulente360 0.7.0 sugli stessi tre casi inventati. Se cambiano i fogli, vanno ricalcolate lì.
 {
   const FISSI = { 18: 'F24', 31: 'LUL' };
+  const CLIENTI = ['Alfa Meccanica', 'Beta Servizi', 'Gamma Bottega']; // il foglio n è del cliente n
   const FESTE = [1, 6];
   const CASI = [
     { titolo: 'Assunzione di Mario Rossi', segni: [[12, 'UniLav'], [12, 'Contratto'], [13, 'Formazione']],
@@ -10,22 +11,40 @@
     { titolo: 'Proroga di Giuseppe Verdi', segni: [[25, 'UniLav'], [25, 'Causale', true]],
       testo: 'UniLav entro il 25.', guaio: 'Superi i 12 mesi e manca la causale.' },
   ];
+  let cliente = null, detto = [];
+  const INIZIO = ['', '', 'Trascina un foglio sul calendario, o toccalo.'];
   const $ = id => document.getElementById(id);
   const griglia = $('griglia'), esito = $('esito'), azioni = $('azioni'), calendario = $('calendario');
   const fogli = [...document.querySelectorAll('.foglio')];
   const el = (tag, classe, testo) => { const e = document.createElement(tag); if (classe) e.className = classe; if (testo) e.textContent = testo; return e; };
-  const caselle = {};
+  const caselle = {}, fascia = $('fascia');
 
   for (const g of ['lun', 'mar', 'mer', 'gio', 'ven', 'sab', 'dom']) griglia.append(el('li', 'nome', g));
   for (let i = 0; i < 4; i++) griglia.append(el('li')); // il 1° gennaio 2027 è venerdì
   for (let g = 1; g <= 31; g++) {
     const c = caselle[g] = el('li', FESTE.includes(g) || (g + 3) % 7 === 6 ? 'festa' : '');
     c.append(el('span', 'num', String(g)));
-    if (FISSI[g]) c.append(el('span', 'segno fisso', FISSI[g]));
+    if (FISSI[g]) { const s = el('span', 'segno fisso'); s.dataset.nome = FISSI[g]; c.append(s); }
     griglia.append(c);
   }
 
-  function scrivi(titolo, testo, guaio) {
+  // Lo scadenzario di un cliente (null = tutti): il calendario mostra solo le sue scadenze, la fascia le elenca.
+  function filtra(k) {
+    cliente = k;
+    [...$('clienti').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === (k ?? -1) + 1)));
+    griglia.querySelectorAll('.fisso').forEach(s => { s.textContent = s.dataset.nome + (k === null ? ' × ' + CLIENTI.length : ''); });
+    griglia.querySelectorAll('[data-cliente]').forEach(s => { s.hidden = k !== null && +s.dataset.cliente !== k; });
+    if (k === null) return mostra(...detto);
+    const giorni = Object.entries(caselle).flatMap(([g, c]) => {
+      const voci = [...c.querySelectorAll('.segno:not([hidden])')].map(s => s.dataset.nome);
+      return voci.length ? [voci.join(' e ') + ' il ' + g] : [];
+    });
+    mostra('', CLIENTI[k], giorni.join(', ') + '.');
+  }
+  function scrivi(...m) { detto = m; filtra(null); }
+
+  function mostra(stato, titolo, testo, guaio) {
+    fascia.className = 'esito ' + stato;
     esito.replaceChildren(...[titolo && el('b', '', titolo), testo && document.createTextNode(testo + ' '), guaio && el('span', 'rosso', guaio)].filter(Boolean));
   }
   function bottone(testo, classe, fai) { const b = el('button', classe, testo); b.type = 'button'; b.onclick = fai; return b; }
@@ -51,11 +70,13 @@
     fogli.forEach(f => { f.disabled = true; });
     caso.segni.forEach(([giorno, testo, guaio], i) => {
       const s = el('span', 'segno letto', testo);
+      s.dataset.nome = testo;
+      s.dataset.cliente = n;
       s.dataset.esito = guaio ? 'guaio' : 'fatto';
       s.style.animationDelay = i * 110 + 'ms';
       caselle[giorno].append(s);
     });
-    scrivi(caso.titolo, caso.testo, caso.guaio);
+    scrivi('letto', caso.titolo, caso.testo, caso.guaio);
     const ok = bottone('Conferma', 'bottone', conferma);
     azioni.replaceChildren(ok);
     ok.focus({ preventScroll: true });
@@ -67,15 +88,15 @@
     const restano = fogli.filter(f => !f.classList.contains('usato'));
     restano.forEach(f => { f.disabled = false; });
     if (restano.length) {
-      scrivi('Segnato.', restano.length === 2 ? 'Restano due fogli.' : 'Resta un foglio.');
+      scrivi('fatto', 'Segnato.', restano.length === 2 ? 'Restano due fogli.' : 'Resta un foglio.');
       azioni.replaceChildren();
       invita();
       restano[0].focus({ preventScroll: true });
       if (restano[0].getBoundingClientRect().top < 0) $('fogli').scrollIntoView({ block: 'start', behavior: 'smooth' });
       return;
     }
-    scrivi('Tre fogli, sei scadenze.', 'E una causale da recuperare.');
-    const demo = el('a', 'bottone', 'Apri la demo');
+    scrivi('fatto', 'Tre fogli, sei scadenze.', 'E una causale da recuperare.');
+    const demo = el('a', 'bottone chiaro', 'Apri la demo');
     demo.href = '/demo/';
     azioni.replaceChildren(demo, bottone('Ricomincia', 'via', ricomincia));
     demo.focus({ preventScroll: true });
@@ -84,7 +105,7 @@
   function ricomincia() {
     griglia.querySelectorAll('.fatto, .guaio').forEach(s => s.remove());
     fogli.forEach(f => { f.disabled = false; f.classList.remove('usato'); });
-    scrivi('', 'Trascina un foglio sul calendario, o toccalo.');
+    scrivi(...INIZIO);
     azioni.replaceChildren();
     invita();
   }
@@ -110,5 +131,7 @@
     f.addEventListener('click', () => { if (!mosso && !f.disabled) posa(n); mosso = false; });
   });
 
+  ['Tutti', ...CLIENTI.map(c => c.split(' ')[0])].forEach((nome, i) => $('clienti').append(bottone(nome, '', () => filtra(i ? i - 1 : null))));
+  scrivi(...INIZIO);
   invita();
 }
