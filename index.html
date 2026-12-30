@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Consulente360, le scadenze dello studio di consulenza del lavoro</title>
-<meta name="description" content="Metti un'assunzione sul calendario e guarda che cosa succede. Consulente360 legge la richiesta del cliente e segna le scadenze. Lo studio conferma.">
+<title>Consulente360, la memoria dello studio di consulenza del lavoro</title>
+<meta name="description" content="Chi l'ha deciso, quando e perché. Consulente360 ricorda le decisioni, i documenti e le scadenze di ogni cliente dello studio.">
 <link rel="canonical" href="https://www.consulente360.it/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:url" content="https://www.consulente360.it/">
-<meta property="og:title" content="Prendi un'assunzione. Mettila su gennaio.">
-<meta property="og:description" content="Consulente360 segna le scadenze. Tu confermi.">
+<meta property="og:title" content="Chi l'ha deciso? Quando? Perché?">
+<meta property="og:description" content="Il tuo studio se lo ricorda.">
 <meta property="og:image" content="https://www.consulente360.it/img/anteprima.jpg">
 <link rel="icon" href="/img/icona.svg" type="image/svg+xml">
 <link rel="preload" href="/font/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,14 +22,76 @@
     <a class="marchio" href="/">Consulente360</a>
     <nav><a href="#contatto">Contatti</a><a class="bottone chiaro" href="/demo/">Apri la demo</a></nav>
   </header>
-  <main class="prova dentro">
+  <main class="memoria dentro" id="memoria">
+    <div class="titolo">
+      <h1>Chi l’ha deciso? Quando? Perché?</h1>
+      <p class="sotto">Il tuo studio se lo ricorda.</p>
+    </div>
+    <button class="frase" type="button" id="f0" aria-expanded="true" aria-controls="r0">«Lo sapeva Giulia, ma se n’è andata.»</button>
+    <article class="ricordo su" id="r0" aria-labelledby="f0">
+      <p class="cliente">Alfa Meccanica</p>
+      <p class="domanda">Come si gestiscono le proroghe di Alfa?</p>
+      <p class="risposta">Si chiedono al titolare <mark>per iscritto</mark>, <mark>15 giorni prima</mark>.</p>
+      <p class="fonte">Nota di Giulia, 4 settembre 2026</p>
+      <ol><li><b>4 settembre</b><span>Giulia lo scrive nel diario del cliente</span></li><li><b>31 ottobre</b><span>Giulia lascia lo studio</span></li><li><b>Oggi</b><span>Lo studio lo sa ancora</span></li></ol>
+    </article>
+    <button class="frase" type="button" id="f1" aria-expanded="false" aria-controls="r1">«Perché l’avevamo fatto così?»</button>
+    <article class="ricordo" id="r1" aria-labelledby="f1">
+      <p class="cliente">Beta Servizi</p>
+      <p class="domanda">Perché Rita Serra è al 60%?</p>
+      <p class="risposta">L’hai deciso <mark>tu</mark>, il <mark>12 marzo</mark>, per coprire il sabato mattina.</p>
+      <p class="fonte">Mail al titolare, 12 marzo 2026</p>
+      <ol><li><b>12 marzo</b><span>Lo concordi con il titolare</span></li><li><b>12 marzo</b><span>La tua mail lo conferma</span></li></ol>
+    </article>
+    <button class="frase" type="button" id="f2" aria-expanded="false" aria-controls="r2">«Non ho ricevuto l’email.»</button>
+    <article class="ricordo" id="r2" aria-labelledby="f2">
+      <p class="cliente">Alfa Meccanica <i>in progetto</i></p>
+      <p class="domanda">Il commercialista ha avuto l’F24?</p>
+      <p class="risposta">È a sua disposizione dall’<mark>8 gennaio</mark>, ore <mark>9:12</mark>.</p>
+      <p class="fonte">Avviso a Elena Marini, 8 gennaio 2027</p>
+      <ol><li><b>8 gennaio, 9:12</b><span>F24 messo a disposizione di Elena Marini</span></li><li><b>8 gennaio, 9:12</b><span>Avviso e link partiti da soli</span></li></ol>
+    </article>
+    <button class="frase" type="button" id="f3" aria-expanded="false" aria-controls="r3">«Quell’assunzione te l’avevo chiesta!»</button>
+    <article class="ricordo" id="r3" aria-labelledby="f3">
+      <p class="cliente">Epsilon Trasporti</p>
+      <p class="domanda">Che fine ha fatto l’assunzione di Bruno Orlando?</p>
+      <p class="risposta">Aspetta i dati che hai chiesto il <mark>7 dicembre</mark>.</p>
+      <p class="fonte">Richiesta di dati, 7 dicembre 2026</p>
+      <ol><li><b>4 dicembre</b><span>Epsilon chiede l’assunzione</span></li><li><b>7 dicembre</b><span>Chiedi codice fiscale e documento</span></li><li><b>10 dicembre</b><span>Solleciti</span></li><li class="vuota"><span>Nessuna risposta del cliente</span></li></ol>
+    </article>
+    <button class="frase" type="button" id="f4" aria-expanded="false" aria-controls="r4">«Domani c’è un controllo.»</button>
+    <article class="ricordo" id="r4" aria-labelledby="f4">
+      <p class="cliente">Alfa Meccanica</p>
+      <p class="domanda">Assunzioni, cessazioni e pagamenti del 2026?</p>
+      <p class="risposta"><mark>1 assunzione</mark>, <mark>1 cessazione</mark>, <mark>12 F24</mark> pagati.</p>
+      <p class="fonte">27 documenti del 2026</p>
+      <ol><li><b>Assunzioni</b><span>Giuseppe Verdi, ricevuta UniLav e contratto</span></li><li><b>Cessazioni</b><span>Rino Testa, ricevuta UniLav</span></li><li><b>Pagamenti</b><span>12 F24 e 12 quietanze</span></li></ol>
+    </article>
+    <p class="nota">Nomi, date e documenti inventati.</p>
+  </main>
+</div>
+
+<section class="demo dentro">
+  <div class="capo">
+    <h2>Scritto una volta. Visto da tutti e tre.</h2>
+    <a class="bottone" href="/demo/">Apri la demo</a>
+  </div>
+  <div class="scrivanie">
+    <a href="/demo/"><img src="/img/studio.webp" width="1900" height="1068" alt="Il calendario di gennaio con le scadenze di tutti i clienti e i pulsanti per vederne uno solo" loading="lazy"><span><b>Studio.</b> Confermi, e la scadenza è già sul calendario.</span></a>
+    <a href="/demo/"><img src="/img/azienda.webp" width="1100" height="799" alt="Il modulo con cui l'azienda chiede un'assunzione" loading="lazy"><span><b>Azienda, in progetto.</b> Chiede l'assunzione. Nessuno la riscrive.</span></a>
+    <a href="/demo/"><img src="/img/commercialista.webp" width="1100" height="499" alt="Le scadenze viste dal commercialista" loading="lazy"><span><b>Commercialista, in progetto.</b> Trova i suoi F24, senza aspettare una mail.</span></a>
+  </div>
+</section>
+
+<section class="blu">
+  <div class="prova dentro">
     <div>
-      <h1>Prendi un’assunzione. Mettila su gennaio.</h1>
+      <h2>Prendi un’assunzione. Mettila su gennaio.</h2>
       <p class="sotto">Consulente360 legge la richiesta del cliente e segna le scadenze. Tu confermi.</p>
       <div class="fogli" id="fogli">
         <div class="posto"><button class="foglio" type="button" data-n="0"><b>Assunzione <i>Alfa Meccanica</i></b><span><mark>Mario Rossi</mark> dal <mark>13 gennaio</mark> al <mark>12 luglio</mark></span></button></div>
         <div class="posto"><button class="foglio" type="button" data-n="1"><b>Dimissioni <i>Beta Servizi</i></b><span><mark>Laura Bianchi</mark>, ultimo giorno <mark>15 gennaio</mark></span></button></div>
-        <div class="posto"><button class="foglio" type="button" data-n="2"><b>Proroga <i>Gamma Bottega</i></b><span><mark>Giuseppe Verdi</mark> dal <mark>21 gennaio</mark> al <mark>20 luglio</mark></span></button></div>
+        <div class="posto"><button class="foglio" type="button" data-n="2"><b>Proroga <i>Epsilon Trasporti</i></b><span><mark>Paolo Greco</mark> dal <mark>21 gennaio</mark> al <mark>20 luglio</mark></span></button></div>
       </div>
     </div>
     <section class="calendario" id="calendario" aria-label="Calendario di gennaio 2027">
@@ -38,29 +100,34 @@
       <div class="esito" id="fascia"><p id="esito" role="status">Trascina un foglio sul calendario, o toccalo.</p><div class="azioni" id="azioni"></div></div>
     </section>
     <p class="nota">Nomi inventati. Le scadenze sono quelle che il programma calcola per questi tre casi.</p>
-  </main>
-</div>
-
-<section class="demo dentro">
-  <div class="capo">
-    <h2>Ora siediti a tre scrivanie diverse</h2>
-    <a class="bottone" href="/demo/">Apri la demo</a>
-  </div>
-  <div class="scrivanie">
-    <a href="/demo/"><img src="/img/studio.webp" width="1900" height="1068" alt="Il calendario di gennaio con le scadenze di tutti i clienti e i pulsanti per vederne uno solo" loading="lazy"><span><b>Studio.</b> Lo scadenzario di ogni cliente, e quello di tutti insieme.</span></a>
-    <a href="/demo/"><img src="/img/azienda.webp" width="1100" height="799" alt="Il modulo con cui l'azienda chiede un'assunzione" loading="lazy"><span><b>Azienda, in progetto.</b> Chiede un'assunzione senza telefonarti.</span></a>
-    <a href="/demo/"><img src="/img/commercialista.webp" width="1100" height="499" alt="Le scadenze viste dal commercialista" loading="lazy"><span><b>Commercialista, in progetto.</b> Vede i suoi F24 e basta.</span></a>
   </div>
 </section>
 
-<section class="onesto">
-  <div class="dentro">
-    <h2>Non fa i cedolini. Non trasmette UniLav, F24 e UniEmens. Per quello hai già il gestionale.</h2>
-    <div class="ora">
-      <div><h3>Oggi</h3><p>Il pannello dello studio, sul tuo PC. Finora provato con dati inventati.</p></div>
-      <div><h3>In progetto</h3><p>Tutto online, con l'accesso per aziende e commercialisti che vedi nella demo.</p></div>
+<section class="diario dentro">
+  <div>
+    <h2>Tu salvi i file come hai sempre fatto.</h2>
+    <p class="sotto">Lui li legge, aggiorna il diario di ogni cliente e ricorda.</p>
+  </div>
+  <div class="passaggio">
+    <ul class="file" aria-label="File salvati"><li>Quietanza F24.pdf</li><li>UniLav Rossi.pdf</li><li>Mail del titolare.eml</li></ul>
+    <div class="pagina">
+      <p class="cliente">Diario di Alfa Meccanica</p>
+      <ol><li><b>18 gennaio</b><span>F24 pagato</span></li><li><b>12 gennaio</b><span>Assunzione di Mario Rossi comunicata</span></li><li><b>11 gennaio</b><span>Il titolare conferma l’orario pieno</span></li></ol>
     </div>
   </div>
+</section>
+
+<section class="ai">
+  <div class="dentro">
+    <h2>Poi chiedilo alla tua AI.</h2>
+    <p class="chat">Quali clienti hanno contratti in scadenza a marzo, e che cosa avevamo deciso?</p>
+    <p class="sotto">Prima Claude, poi ChatGPT e Gemini. Rispondono con i dati del tuo studio, non a caso.</p>
+  </div>
+</section>
+
+<section class="onesto dentro">
+  <h2>Non fa i cedolini. Non trasmette UniLav, F24 e UniEmens. Per quello hai già il gestionale.</h2>
+  <p class="sotto">Consulente360 è in evoluzione costante.</p>
 </section>
 
 <section class="contatto dentro" id="contatto">
@@ -80,6 +147,7 @@
     <a href="/privacy/">Privacy</a>
   </div>
 </footer>
+<script src="/memoria.js"></script>
 <script src="/calendario.js"></script>
 </body>
 </html>

@@ -1,14 +1,14 @@
 // Date ricavate con Consulente360 0.7.0 sugli stessi tre casi inventati. Se cambiano i fogli, vanno ricalcolate lì.
 {
   const FISSI = { 18: 'F24', 31: 'LUL' };
-  const CLIENTI = ['Alfa Meccanica', 'Beta Servizi', 'Gamma Bottega']; // il foglio n è del cliente n
+  const CLIENTI = ['Alfa Meccanica', 'Beta Servizi', 'Epsilon Trasporti']; // il foglio n è del cliente n
   const FESTE = [1, 6];
   const CASI = [
     { titolo: 'Assunzione di Mario Rossi', segni: [[12, 'UniLav'], [12, 'Contratto'], [13, 'Formazione']],
       testo: 'Contratto e UniLav entro il 12, formazione dal 13, primo cedolino il 10 febbraio.' },
     { titolo: 'Dimissioni di Laura Bianchi', segni: [[20, 'UniLav']],
       testo: 'UniLav di cessazione entro il 20.' },
-    { titolo: 'Proroga di Giuseppe Verdi', segni: [[25, 'UniLav'], [25, 'Causale', true]],
+    { titolo: 'Proroga di Paolo Greco', segni: [[25, 'UniLav'], [25, 'Causale', true]],
       testo: 'UniLav entro il 25.', guaio: 'Superi i 12 mesi e manca la causale.' },
   ];
   let cliente = null, detto = [];
@@ -133,5 +133,6 @@
 
   ['Tutti', ...CLIENTI.map(c => c.split(' ')[0])].forEach((nome, i) => $('clienti').append(bottone(nome, '', () => filtra(i ? i - 1 : null))));
   scrivi(...INIZIO);
-  invita();
+  // L'invito parte quando i fogli arrivano sullo schermo.
+  new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { o.disconnect(); invita(); } }, { threshold: .6 }).observe($('fogli'));
 }
