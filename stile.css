@@ -20,7 +20,7 @@ img { display: block; max-width: 100%; height: auto; }
 /* testata e primo schermo */
 .blu { background: var(--blu); color: #fff; }
 .testata { display: flex; align-items: center; gap: 24px; height: 76px; }
-.marchio { font-weight: 750; font-stretch: 92%; font-size: 21px; letter-spacing: -.01em; text-decoration: none; }
+.marchio img { width: auto; height: 28px; }
 .testata nav { margin-left: auto; display: flex; align-items: center; gap: 24px; }
 .testata nav a:not(.bottone) { padding: 12px 0; text-decoration: none; }
 .testata nav a:not(.bottone):hover { text-decoration: underline; }
@@ -158,7 +158,7 @@ img { display: block; max-width: 100%; height: auto; }
 .contatto .fila a:not(.bottone) { padding: 10px 0; }
 footer { padding-block: 32px; font-size: 15px; color: var(--tenue); }
 footer .dentro { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
-footer img { width: 132px; margin-right: auto; }
+footer img { width: auto; height: 24px; margin-right: auto; }
 .manca { background: var(--rosso); color: #fff; padding: 2px 8px; border-radius: 3px; }
 
 .testo { max-width: 680px; padding-block: 24px 80px; }
@@ -213,3 +213,4 @@ footer img { width: 132px; margin-right: auto; }
   .foglio { padding-right: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media (max-width: 480px) { .marchio img { height: 23px; } }
