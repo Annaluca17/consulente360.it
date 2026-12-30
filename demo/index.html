@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consulente360, demo per gli studi</title>
+<meta name="claude:search" content="Demo cliccabile di Consulente360 per consulenti del lavoro. Si passa da studio, azienda e commercialista e si segue un'assunzione dalla richiesta alle scadenze. Dati inventati.">
+<style>
+:root{color-scheme:light;--fondo:#fff;--binario:#eef0f4;--ink:#161b26;--tenue:#5d6575;--filo:#e3e6ec;--bordo:#c6cbd6;--blu:#2541b2;--scelta:#e9edfb;--rosso:#b3261e;--ambra:#7a4d00;--ambraf:#ffedbf;--giallo:#ffd84d;--fascia:64px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scrollbar-gutter:stable}
+body{margin:0;background:var(--fondo);color:var(--ink);font:16px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
+h1{font-size:27px;font-weight:650;line-height:1.2;letter-spacing:-.01em}
+h2{font-size:16px;font-weight:650;margin:28px 0 4px}h2 i,.conta{font-style:normal;font-weight:400;color:var(--tenue)}h2.rosso{color:var(--rosso)}
+h3{font-size:16px;margin:26px 0 6px}
+small{font-size:14px;color:var(--tenue)}
+button{font:inherit;font-weight:600;cursor:pointer;min-height:42px;padding:8px 16px;border-radius:6px;border:1px solid var(--blu);background:var(--blu);color:#fff}
+button.sec{background:var(--fondo);color:var(--blu);border-color:var(--bordo)}
+button:hover{filter:brightness(1.08)}
+input,select{font:inherit;color:inherit;width:100%;min-height:42px;padding:8px 10px;border:1px solid var(--bordo);border-radius:6px;background:var(--fondo)}
+:focus-visible{outline:2px solid var(--blu);outline-offset:2px}h1:focus,h2:focus{outline:0}
+.fascia{position:sticky;top:0;z-index:5;min-height:var(--fascia);display:flex;align-items:center;gap:20px;padding:8px 20px;background:var(--giallo)}
+.chi{display:flex;flex:none;gap:4px}
+.chi button{background:none;border-color:transparent;color:var(--ink)}.chi [aria-pressed=true]{background:var(--ink);color:#fff}
+.fascia p{flex:1;line-height:1.3}
+.fascia .ric{background:none;border-color:transparent;color:var(--ink);flex:none}
+.app{display:grid;grid-template-columns:190px minmax(0,1fr) clamp(340px,33vw,470px)}
+.bin{position:sticky;top:var(--fascia);height:calc(100vh - var(--fascia));display:flex;flex-direction:column;gap:2px;padding:20px 10px;background:var(--binario)}
+.bin strong{padding:0 12px 14px}.bin time{padding:8px 12px 0;color:var(--tenue);font-size:14px}
+.bin button{display:flex;justify-content:space-between;text-align:left;background:none;border-color:transparent;color:var(--ink);font-weight:400;padding:8px 12px}
+.bin button:hover{background:#e2e5ec}.bin [aria-current]{background:var(--fondo);color:var(--blu);font-weight:600}
+.bin .giu{margin-top:auto}
+main{padding:0 26px 64px}
+.capo{display:flex;align-items:center;gap:12px;min-height:80px}.capo>button{margin-left:auto}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--filo);padding-bottom:6px;overflow-x:auto}
+.tabs button{flex:none;background:none;border-color:transparent;color:var(--tenue)}.tabs [aria-pressed=true]{background:var(--scelta);color:var(--blu)}
+.el li{display:flex;align-items:stretch;border-bottom:1px solid var(--filo)}
+.el li:hover{background:#f6f7f9}.el li.su{background:var(--scelta)}
+.riga{flex:1;display:flex;gap:14px;align-items:center;min-height:60px;padding:7px 8px;border:0;border-radius:0;background:none;color:inherit;font-weight:400;text-align:left}
+.tx{flex:1;display:flex;flex-direction:column}.tx,.tx *{overflow-wrap:anywhere}
+.ck{flex:none;width:32px;display:grid;place-items:center;cursor:pointer}.ck input{width:18px;height:18px;min-height:0;accent-color:var(--blu);cursor:pointer}
+.fg{flex:none;width:48px;overflow:hidden;border:1px solid var(--bordo);border-radius:5px;text-align:center;line-height:1;background:var(--fondo)}
+.fg small{display:block;background:var(--tenue);color:#fff;font-size:11px;font-weight:600;padding:3px 0}.fg b{display:block;font-size:19px;padding:4px 0 5px}
+.ritardo .fg{border-color:var(--rosso)}.ritardo .fg small{background:var(--rosso)}.ritardo .fg b{color:var(--rosso)}
+.fatto .tx>span{text-decoration:line-through;color:var(--tenue)}
+.segno{flex:none;background:var(--ambraf);color:var(--ambra);border-radius:4px;padding:2px 8px;font-size:14px;font-weight:600}
+.vuoto{color:var(--tenue);padding:18px 0}
+aside{position:sticky;top:var(--fascia);height:calc(100vh - var(--fascia));overflow:auto;border-left:1px solid var(--filo);padding:0 22px 32px}
+.testa{display:flex;align-items:center;gap:12px;min-height:80px}.testa h2{flex:1;margin:0;font-size:19px;line-height:1.25}
+.testa button{background:none;border-color:transparent;color:var(--tenue);padding:8px}
+dl{display:grid;grid-template-columns:fit-content(42%) minmax(0,1fr);gap:7px 16px}dt{color:var(--tenue)}dd small{display:block}
+form{display:grid;gap:14px}label.c{display:grid;gap:4px}label.c span{color:var(--tenue);font-size:14px}.due{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.az{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.piu{margin-top:14px;color:var(--tenue)}
+.passi li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--filo)}.passi .ck{width:20px}.passi li>button{padding:6px 12px}
+.solo{max-width:760px;margin:auto;padding:0 20px 64px}
+.solo .capo{min-height:104px}
+.oggi{max-width:none}.oggi .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 36px}
+.oggi .cols li{padding:10px 0;border-bottom:1px solid var(--filo)}.oggi h2{font-size:19px;margin-top:12px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.qui{outline:2px solid var(--ink)!important;outline-offset:1px;box-shadow:0 0 0 7px var(--giallo)!important;scroll-margin:120px}
+.riga.qui,.bin .qui{outline-offset:-2px;box-shadow:none!important;background:var(--giallo);color:var(--ink)}
+.chi .qui{box-shadow:none!important;background:#fff;color:var(--ink)}
+.lett{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:1000px){
+.fascia{flex-wrap:wrap;gap:4px 8px;padding:8px 10px}.chi{order:0;flex:1 1 100%}.chi button{flex:1;padding:6px 4px;font-size:15px}.fascia p{font-size:15px;padding-left:6px}
+.app{display:block}.bin{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:6px 8px}.bin strong,.bin time{display:none}.bin button{flex:none;gap:6px}.bin .giu{margin:0}
+main{padding:0 14px 60px}.oggi .cols{grid-template-columns:1fr}
+aside{position:fixed;inset:0;height:auto;z-index:4;background:var(--fondo);border:0;padding:var(--alta,120px) 16px 32px}aside.niente{display:none}}
+@media(max-width:480px){.capo{flex-wrap:wrap;padding:14px 0}.capo>button{margin-left:0}.solo .capo>button{width:100%}}
+</style></head><body>
+<div class="fascia"><div class="chi" id="chi" role="group" aria-label="Chi guarda"></div><p id="guida" role="status"></p><button class="ric" data-a="ricomincia">Ricomincia</button></div>
+<div id="vista"></div>
+<script>{
+const OGGI='2027-01-11',MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const $=i=>document.getElementById(i),e=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const it=d=>d?d.split('-').reverse().join('/'):'';
+const piu=(d,n)=>{const x=new Date(d+'T00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const LIV=['D1','D2','C1','C2','C3','B1','B2','B3','A1'];
+const FIG={marini:['Dott.ssa Elena Marini','commercialista','F24'],riva:['Dott. Aldo Riva','medico del lavoro','Visite mediche'],sala:['Ing. Carla Sala','RSPP','Formazione sulla sicurezza']};
+const segue=k=>FIG[k]?`${FIG[k][0]} (${FIG[k][1]})`:'Studio Demo';
+const FONTI={f24:['Entro il 16 del mese successivo; il 16 gennaio 2027 è sabato e si passa a lunedì 18','pagina INPS sui contributi'],
+ lul:['Entro la fine del mese successivo','D.L. 112/2008, art. 39 c. 3'],uni:["Entro l'ultimo giorno del mese successivo; il 31 gennaio 2027 è domenica",'pagina INPS sulla trasmissione UniEmens'],
+ inail:['Entro il 16 febbraio','pagina INAIL sull\'autoliquidazione'],unilav:["Entro il giorno prima dell'inizio",'D.L. 510/1996, art. 9-bis c. 2'],
+ contratto:["Prima dell'inizio; il giorno prima è una scelta prudente",'D.Lgs. 152/1997, art. 1'],visita:["Prima di adibire alla mansione; il giorno prima è una scelta prudente",'D.Lgs. 81/2008, artt. 18 e 41'],
+ formazione:['Da avviare subito','D.Lgs. 81/2008, artt. 36 e 37; nota INL 2377 del 27/10/2026']};
+const MENS=[['f24','F24','2027-01-18'],['lul','Libro unico di dicembre','2027-01-31'],['uni','UniEmens di dicembre','2027-02-01'],['inail','Autoliquidazione INAIL','2027-02-16']];
+const mensili=(c,f24='studio')=>MENS.map(([t,n,d])=>({id:c+'-'+t,c,t,n,d,chi:t=='f24'?f24:'studio'}));
+const D=(nome,dal,fine,or='tempo pieno')=>({nome,dal,fine,or});
+const NUOVO=()=>({chi:'studio',voce:'scadenze',filtro:'tutte',cli:'',tab:'scad',sel:'',form:false,oggiVisto:false,meseVisto:false,req:[],chiusi:{},inviti:{alfa:1},
+ clienti:{alfa:{n:'Alfa Meccanica Srl',ced:1,flusso:1},beta:{n:'Beta Servizi Spa',ced:1,flusso:1},epsilon:{n:'Epsilon Trasporti Srl',ced:0,flusso:0},gamma:{n:'Gamma Bottega Snc',spot:1}},
+ dip:{alfa:[D('Bianchi Laura','2020-03-01'),D('Conti Sara','2022-09-05'),D('Ferri Paolo','2018-05-14'),D('Verdi Giuseppe','2026-03-01','2027-02-28','part-time 50%')],
+  beta:[D('Barone Ivo','2019-02-01'),D('Costa Marta','2021-06-07'),D('Gialli Anna','2017-11-02'),D('Leone Piero','2024-01-15'),D('Serra Rita','2023-04-03','','part-time 60%')],
+  epsilon:[D('Fontana Ugo','2016-10-03'),D('Greco Nadia','2020-01-20'),D('Longo Dario','2025-05-12')],gamma:[]},
+ reg:{alfa:[['2027-01-04','Dipendenti già in forza','4 persone, dal flusso UniEmens di novembre']],beta:[['2027-01-04','Dipendenti già in forza','5 persone, dal flusso UniEmens di novembre']],epsilon:[['2027-01-04','Dipendenti già in forza','3 persone, da un file Excel']],gamma:[]},
+ scad:[...mensili('alfa','marini'),...mensili('beta','marini'),...mensili('epsilon'),
+  {id:'p1',c:'beta',t:'prat',n:'Contestazione disciplinare Gialli: rivedere la lettera',d:'2027-01-08',chi:'studio',diario:[['2027-01-05','Ricevuta la segnalazione del cliente'],['2027-01-07','Scritta la prima bozza della lettera']]},
+  {id:'p2',c:'gamma',t:'prat',n:'Conciliazione Neri: preparare il conteggio',d:'2027-01-20',chi:'studio',diario:[['2027-01-04','Aperta la pratica su richiesta del cliente']]},
+  {id:'iva',c:'studio',t:'iva',n:'IVA dello studio: versamento di dicembre',d:'2027-01-18',chi:'marini'}]});
+let S=NUOVO();
+const cli=c=>c=='studio'?'Studio Demo':S.clienti[c].n;
+const persona=r=>r.cognome+' '+r.nome;
+const termini=()=>Object.entries(S.dip).flatMap(([c,l])=>l.filter(x=>x.fine&&x.fine>=OGGI&&x.fine<=piu(OGGI,60)).map(x=>({id:'t-'+c+x.nome,c,t:'fine',n:'Fine del contratto a termine: '+x.nome,d:x.fine,chi:'studio',nock:1})));
+const tutte=()=>[...S.scad,...termini()].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
+const req1=()=>S.req[0],del=r=>S.scad.filter(x=>x.r==r.id);
+const stato=r=>!r.ok?'in attesa dello studio':del(r).every(x=>x.f)?'completata':'confermata, in lavorazione';
+const prev='<span class="segno">previsto</span>';
+const foglio=d=>`<span class="fg"><small>${MESI[+d.slice(5,7)-1]}</small><b>${+d.slice(8)}</b></span>`;
+const riga=x=>`<li class="${x.f?'fatto':x.d<OGGI?'ritardo':''} ${S.sel==x.id?'su':''}">${x.nock?'<span class="ck"></span>':`<label class="ck"><span class="lett">Fatto: ${e(x.n)}, ${e(cli(x.c))}</span><input type="checkbox" data-a="spunta" data-k="${e(x.id)}" ${x.f?'checked':''}></label>`}<button class="riga" data-a="sel" data-k="${e(x.id)}">${foglio(x.d)}<span class="tx"><span>${e(x.n)}</span><small>${S.voce=='clienti'?(x.chi=='studio'?'Studio Demo':e(segue(x.chi))):e(cli(x.c))}</small></span></button></li>`;
+const gruppo=(t,l,c='')=>l.length?`<h2 class="${c}">${t} <i>${l.length}</i></h2><ul class="el">${l.map(riga).join('')}</ul>`:'';
+const tabs=(a,l,v)=>`<div class="tabs">${l.map(([k,t])=>`<button data-a="${a}" data-k="${k}" aria-pressed="${k==v}">${t}</button>`).join('')}</div>`;
+const capo=(t,x='')=>`<header class="capo"><h1 tabindex="-1" id="tit">${t}</h1>${x}</header>`;
+const V={
+scadenze(){const l=tutte().filter(x=>S.filtro=='tutte'||(S.filtro=='studio')==(x.c=='studio')),a=l.filter(x=>!x.f);
+ return capo('Scadenze')+tabs('filtro',[['tutte','Tutte'],['clienti','Clienti'],['studio','Studio']],S.filtro)
+ +gruppo('Scadute',a.filter(x=>x.d<OGGI),'rosso')+gruppo('Prossimi 7 giorni',a.filter(x=>x.d>=OGGI&&x.d<=piu(OGGI,7)))+gruppo('Più avanti',a.filter(x=>x.d>piu(OGGI,7)))+gruppo('Fatte',l.filter(x=>x.f))},
+richieste(){return capo('Richieste',prev)+(S.req.length?`<ul class="el">${S.req.map(r=>`<li class="${S.sel==r.id?'su':''}"><button class="riga" data-a="sel" data-k="${r.id}"><span class="tx"><span>Assunzione di ${e(persona(r))}</span><small>Alfa Meccanica Srl, dal ${it(r.dal)}</small></span>${r.ok?`<small>${stato(r)}</small>`:'<span class="segno">da confermare</span>'}</button></li>`).join('')}</ul>`:'<p class="vuoto">Nessuna richiesta. Arrivano qui quando le aziende le inviano.</p>')},
+clienti(){if(S.cli)return cliente();
+ return capo('Clienti','<button data-a="nuovocli">Nuovo cliente</button>')+`<ul class="el">${Object.entries(S.clienti).map(([k,c])=>{const a=tutte().filter(x=>x.c==k&&!x.f),r=a.filter(x=>x.d<OGGI).length;return `<li><button class="riga" data-a="cli" data-k="${k}"><span class="tx"><span>${e(c.n)}</span><small>${c.spot?'Consulenza':S.dip[k].length+' dipendenti'}${a[0]?', prossima scadenza '+it((a.find(x=>x.d>=OGGI)||a[0]).d):''}</small></span>${r?`<b style="color:var(--rosso)">${r} scaduta</b>`:''}</button></li>`}).join('')}</ul>`},
+figure(){return capo('Figure')+`<ul class="el">${Object.keys(FIG).map(k=>`<li class="${S.sel=='f-'+k?'su':''}"><button class="riga" data-a="sel" data-k="f-${k}"><span class="tx"><span>${FIG[k][0]}, ${FIG[k][1]}</span><small>${FIG[k][2]}</small></span></button></li>`).join('')}</ul>`},
+oggi(){const c=(t,l)=>`<section><h2>${t}</h2><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></section>`;
+ return `<div class="oggi">${capo('Oggi e domani')}<div class="cols">${c('C\'è oggi, sul PC dello studio',['Scadenze di tutti i clienti e dello studio, con la fonte','Dipendenti letti da UniEmens, Excel e UniLav in PDF','Assunzioni, proroghe, trasformazioni e cessazioni, con i passi da chiudere','Avviso sui contratti a termine','File che mancano nel mese e confronto fra UniEmens e registro','Figure abbinate alle scadenze','Mail salvate come file che diventano cose da fare','Collegamento a Claude: propone, conferma lo studio'])}${c('Previsto, online',['Un solo indirizzo web, senza installare nulla','Accesso dell\'azienda, con mail e password','Accesso di commercialista, medico e RSPP, solo alle loro scadenze','Richieste e documenti che arrivano già dentro il pannello','Avvisi per mail'])}${c('Non lo fa',['Non elabora i cedolini: resta il tuo gestionale','Non trasmette UniLav, F24 e UniEmens','Non legge scansioni e foto','Non registra nulla senza la conferma dello studio'])}</div><p class="piu">Finora è stato provato con dati inventati. Restano da provare con casi veri le PEC, Claude e le ricevute UniLav delle varie regioni.</p></div>`}};
+function cliente(){const k=S.cli,c=S.clienti[k];if(c.spot&&S.tab!='registro')S.tab='scad';
+ const l=tutte().filter(x=>x.c==k),h=capo(e(c.n),'<button class="sec" data-a="indietro">Tutti i clienti</button>')+tabs('tab',c.spot?[['scad','Scadenze'],['registro','Registro']]:[['scad','Scadenze'],['mese','Mese'],['dip','Dipendenti'],['registro','Registro']],S.tab);
+ if(S.tab=='dip')return h+`<ul class="el">${S.dip[k].map(x=>`<li><div class="riga"><span class="tx"><span>${e(x.nome)}</span><small>${x.fine?'a termine fino al '+it(x.fine):'a tempo indeterminato'}, ${x.or}${x.dal>OGGI?', dal '+it(x.dal):''}</small></span>${x.fine&&x.fine<=piu(OGGI,60)?'<span class="segno">in scadenza</span>':''}</div></li>`).join('')}</ul>`;
+ if(S.tab=='registro')return h+(S.reg[k].length?`<ul class="el">${S.reg[k].map(r=>`<li><div class="riga">${foglio(r[0])}<span class="tx"><span>${e(r[1])}</span><small>${e(r[2])}</small></span></div></li>`).join('')}</ul><p class="piu">Le voci non si modificano: un errore si corregge con una rettifica, che resta visibile.</p>`:'<p class="vuoto">Nessuna voce.</p>');
+ if(S.tab=='scad')return h+`<ul class="el">${l.map(riga).join('')}</ul>`;let o=h;
+ const f=t=>S.scad.find(x=>x.id==k+'-'+t),file=[['Cedolini','2027-01-10',c.ced],['Quietanza F24',f('f24').d,f('f24').f,f('f24').da],['Libro unico',f('lul').d,f('lul').f],['Flusso UniEmens',f('uni').d,c.flusso],['Ricevuta UniEmens',f('uni').d,f('uni').f]];
+ const manca=file.filter(x=>!x[2]).length;
+ o+=`<h2>File di dicembre <i>${manca?'ne mancano '+manca:'completi'}</i></h2><ul class="el">${file.map(x=>`<li class="${x[2]?'':x[1]<OGGI?'ritardo':''}"><div class="riga" style="min-height:46px"><span class="tx"><span>${x[0]}</span></span><small>${x[2]?(x[3]?'caricata da '+e(x[3]):'arrivato'):x[1]<OGGI?'<b style="color:var(--rosso)">manca dal '+it(x[1])+'</b>':'entro il '+it(x[1])}</small></div></li>`).join('')}</ul>`;
+ if(k=='alfa')o+='<h2>UniEmens e registro</h2><ul class="el"><li><div class="riga"><span class="tx"><span>Verdi Giuseppe</span><small>in forza nel registro, manca nel flusso</small></span><span class="segno">da controllare</span></div></li></ul>';
+ return o+`<div class="az">${S.chiusi[k]?`<button class="sec" data-a="chiudimese">Riapri dicembre</button><p class="vuoto" style="padding:8px 0">Chiuso oggi${manca?', con '+manca+' file in sospeso':''}.</p>`:'<button class="sec" data-a="chiudimese">Chiudi dicembre</button>'}</div>`}
+const testa=t=>`<div class="testa"><h2 tabindex="-1" id="ptit">${t}</h2><button data-a="chiudi">Chiudi</button></div>`;
+function pannello(){const k=S.sel;if(!k)return '';
+ if(k=='nuovocli')return testa('Nuovo cliente')+(S.letto?`<p>Letto il flusso UniEmens di novembre di <b>Delta Ristorazione Srl</b>: 12 dipendenti, nessuno da scrivere a mano.</p><h3>Manca un dato</h3><form data-f="delta"><label class="c"><span>Moretti Gaia, fine del contratto a termine</span><input type="date" id="dfine" required min="${OGGI}"></label><div class="az" style="margin:0"><button>Crea il cliente</button></div></form>`:`<p>Basta il flusso UniEmens di un mese: il programma ne ricava chi è in forza.</p><div class="az"><button data-a="leggi">Carica un flusso di esempio</button></div>`);
+ if(k.startsWith('f-')){const f=k.slice(2),l=tutte().filter(x=>x.chi==f&&!x.f);return testa(FIG[f][0])+`<dl><dt>Ruolo</dt><dd>${FIG[f][1]}</dd><dt>Accesso ${prev}</dt><dd>${f=='marini'?'attivo, vede solo le sue scadenze':S.inviti[f]?'invito inviato oggi':'non invitato'}</dd></dl>${f!='marini'&&!S.inviti[f]?`<div class="az"><button data-a="invita" data-k="${f}">Invita</button></div>`:''}<h3>Scadenze che segue</h3>${l.length?`<ul class="passi">${l.map(x=>`<li>${foglio(x.d)}<span class="tx"><span>${e(x.n)}</span><small>${e(cli(x.c))}</small></span></li>`).join('')}</ul>`:'<p class="vuoto">Nessuna, per ora.</p>'}`}
+ const r=S.req.find(x=>x.id==k);
+ if(r){const dati=`<dl><dt>Codice fiscale</dt><dd>${e(r.cf)}</dd><dt>Dal</dt><dd>${it(r.dal)}</dd><dt>Contratto</dt><dd>${r.fine?'a termine fino al '+it(r.fine):'a tempo indeterminato'}</dd><dt>Orario</dt><dd>${e(r.or)}</dd><dt>Mansione</dt><dd>${e(r.mans)}</dd>${r.ok?`<dt>Livello</dt><dd>${e(r.liv)}</dd>`:''}<dt>Arrivata</dt><dd>oggi, da Alfa Meccanica</dd></dl>`;
+  if(!r.ok)return testa('Assunzione di '+e(persona(r)))+dati+`<h3>Manca un dato</h3><form data-f="conferma"><label class="c"><span>Livello, CCNL Metalmeccanica industria</span><select id="liv" required><option value="">Scegli</option>${LIV.map(l=>`<option ${r.liv==l?'selected':''}>${l}</option>`).join('')}</select></label><div class="az" style="margin:0"><button id="okreq">Conferma</button></div></form><p class="piu">Prima della conferma non viene registrato nulla.</p>`;
+  return testa('Assunzione di '+e(persona(r)))+`<ul class="passi">${del(r).map(x=>`<li class="${x.f?'fatto':x.d<OGGI?'ritardo':''}">${x.t=='unilav'?'<span class="ck"></span>':`<label class="ck"><span class="lett">Fatto: ${e(x.n)}</span><input type="checkbox" data-a="spunta" data-k="${x.id}" ${x.f?'checked':''}></label>`}<span class="tx"><span>${x.nb||e(x.n)}</span><small>${x.f&&x.t=='unilav'?'ricevuta caricata oggi':'entro il '+it(x.d)+(x.chi=='studio'?'':', '+e(segue(x.chi)))}</small></span>${x.t=='unilav'&&!x.f?`<button class="sec" id="unilav" data-a="unilav" data-k="${x.id}">Carica ricevuta</button>`:''}</li>`).join('')}</ul><h3>Dati</h3>`+dati}
+ const x=tutte().find(y=>y.id==k);if(!x)return '';
+ let o=testa(e(x.n))+`<dl><dt>Cliente</dt><dd>${e(cli(x.c))}</dd><dt>Scadenza</dt><dd>${it(x.d)}</dd>${x.f?`<dt>Fatta</dt><dd>oggi${x.da?', quietanza caricata da '+e(x.da):''}</dd>`:''}${FONTI[x.t]?`<dt>Termine</dt><dd>${FONTI[x.t][0]}<small>${FONTI[x.t][1]}</small></dd>`:''}</dl>`;
+ if(x.t=='fine')o+='<p class="piu">Avvisa 60 giorni prima, in tempo per decidere fra proroga, trasformazione e cessazione.</p>';
+ if(x.diario)o+=`<h3>Diario</h3><ul class="passi">${x.diario.map(d=>`<li>${foglio(d[0])}<span>${e(d[1])}</span></li>`).join('')}</ul>`;
+ if(MENS.some(m=>m[0]==x.t)||x.t=='iva')o+=`<h3>Chi la segue</h3><select id="segue" data-k="${e(x.id)}" aria-label="Chi la segue"><option value="studio">Studio Demo</option>${Object.keys(FIG).map(f=>`<option value="${f}" ${x.chi==f?'selected':''}>${segue(f)}</option>`).join('')}</select>`;
+ if(x.r)o+=`<div class="az"><button class="sec" data-a="aprireq" data-k="${x.r}">Apri l'assunzione</button></div>`;
+ return o}
+function azienda(){
+ if(S.form)return `<div class="solo">${capo('Nuova assunzione')}<form data-f="assunzione"><div class="due"><label class="c"><span>Cognome</span><input id="cognome" required value="Rossi"></label><label class="c"><span>Nome</span><input id="nome" required value="Mario"></label></div><label class="c"><span>Codice fiscale</span><input id="cf" required maxlength="16" value="RSSMRA92C03L219B"></label><div class="due"><label class="c"><span>Primo giorno</span><input id="dal" type="date" required min="${piu(OGGI,1)}" value="2027-01-14"></label><label class="c"><span>Ultimo giorno, se a termine</span><input id="fine" type="date" value="2027-07-31"></label></div><div class="due"><label class="c"><span>Mansione</span><input id="mans" required value="Operaio addetto al tornio"></label><label class="c"><span>Orario</span><select id="or"><option>tempo pieno</option><option>part-time 50%</option></select></label></div><div class="az" style="margin:6px 0 0"><button id="invia">Invia allo studio</button><button type="button" class="sec" data-a="annulla">Annulla</button></div></form></div>`;
+ return `<div class="solo">${capo('Alfa Meccanica Srl '+prev,'<button data-a="nuova">Nuova assunzione</button>')}<h2 style="margin-top:0">Richieste</h2>${S.req.length?`<ul class="el">${S.req.map(r=>{const u=del(r).find(x=>x.t=='unilav');return `<li><div class="riga"><span class="tx"><span>Assunzione di ${e(persona(r))}, dal ${it(r.dal)}</span><small>${u?.f?'UniLav fatto, ricevuta disponibile':stato(r)}</small></span></div></li>`}).join('')}</ul>`:'<p class="vuoto">Nessuna richiesta.</p>'}<h2>Dipendenti <i>${S.dip.alfa.length}</i></h2><ul class="el">${S.dip.alfa.map(x=>`<li><div class="riga" style="min-height:52px"><span class="tx"><span>${e(x.nome)}</span><small>${x.fine?'a termine fino al '+it(x.fine):'a tempo indeterminato'}${x.dal>OGGI?', dal '+it(x.dal):''}</small></span></div></li>`).join('')}</ul></div>`}
+function figura(){const l=tutte().filter(x=>x.chi=='marini');
+ return `<div class="solo">${capo('Dott.ssa Elena Marini '+prev)}<h2 style="margin-top:0">Le tue scadenze</h2><ul class="el">${l.map(x=>`<li class="${x.f?'fatto':x.d<OGGI?'ritardo':''}"><div class="riga">${foglio(x.d)}<span class="tx"><span>${e(x.n)}</span><small>${e(cli(x.c))}</small></span>${x.f?`<small>${x.da?'quietanza caricata':'fatta'}</small>`:`<button class="sec" data-a="quiet" data-k="${e(x.id)}">Carica quietanza</button>`}</div></li>`).join('')||'<li class="vuoto">Nessuna scadenza.</li>'}</ul></div>`}
+/* percorso: testo e comando da usare, ricavati dallo stato */
+function passo(){const r=req1(),vai=(c,t)=>[t,`[data-a=chi][data-k=${c}]`],st=(v,t)=>[t,`[data-a=voce][data-k=${v}]`];
+ if(!r){const t='<b>1 di 6.</b> L\'azienda chiede un\'assunzione.';return S.chi!='azienda'?vai('azienda',t):[t,S.form?'#invia':'[data-a=nuova]']}
+ const u=del(r).find(x=>x.t=='unilav');
+ if(!r.ok||!u.f){const t=r.ok?'<b>3 di 6.</b> Le scadenze sono nate dalla conferma. Fatto l\'UniLav sul portale, si carica la ricevuta.':'<b>2 di 6.</b> Lo studio controlla, completa e conferma.';
+  if(S.chi!='studio')return vai('studio',t);if(S.sel==r.id)return [t,r.ok?'#unilav':r.liv?'#okreq':'#liv'];return S.voce!='richieste'?st('richieste',t):[t,`[data-a=sel][data-k=${r.id}]`]}
+ const f=S.scad.find(x=>x.id=='alfa-f24');
+ if(!S.azVista)return vai('azienda','<b>4 di 6.</b> L\'azienda vede l\'esito senza telefonare.');
+ if(!f.f&&f.chi=='marini')return S.chi=='azienda'?vai('figura','<b>4 di 6.</b> L\'azienda vede l\'esito e il nuovo dipendente. Ora tocca al commercialista.'):S.chi=='figura'?['<b>5 di 6.</b> Il commercialista vede solo le sue scadenze. Carica la quietanza di Alfa.','[data-a=quiet][data-k=alfa-f24]']:vai('figura','<b>5 di 6.</b> Tocca al commercialista.');
+ if(!S.meseVisto||(S.chi=='studio'&&S.voce=='clienti'&&S.cli=='alfa'&&S.tab=='mese')){const t='<b>6 di 6.</b> Lo studio trova la quietanza nel mese di Alfa.';if(S.chi!='studio')return vai('studio',t);if(S.cli=='alfa'&&S.voce=='clienti')return S.tab!='mese'?[t,'[data-a=tab][data-k=mese]']:st('oggi','<b>6 di 6.</b> La quietanza è già qui. Restano in vista i file che mancano e le differenze.');return S.voce!='clienti'?st('clienti',t):S.cli?[t,'[data-a=indietro]']:[t,'[data-a=cli][data-k=alfa]']}
+ return ['Percorso finito. Il pannello resta libero da esplorare.','']}
+const NOMI={studio:'Studio',azienda:'Azienda',figura:'Commercialista'};
+function draw(foc){
+ if(S.chi=='studio'&&S.voce=='clienti'&&S.cli=='alfa'&&S.tab=='mese'&&S.azVista)S.meseVisto=true;
+ const r=req1();if(S.chi=='azienda'&&r&&del(r).some(x=>x.t=='unilav'&&x.f))S.azVista=true;
+ $('chi').innerHTML=Object.keys(NOMI).map(k=>`<button data-a="chi" data-k="${k}" aria-pressed="${S.chi==k}">${NOMI[k]}</button>`).join('');
+ const att=S.req.filter(x=>!x.ok).length,p=S.chi=='studio'&&S.voce!='oggi'?pannello():'';
+ const VO=[['scadenze','Scadenze'],['richieste','Richieste'],['clienti','Clienti'],['figure','Figure'],['oggi','Oggi e domani']];
+ $('vista').innerHTML=S.chi=='azienda'?azienda():S.chi=='figura'?figura():`<div class="app" ${S.voce=='oggi'?'style="grid-template-columns:190px minmax(0,1fr)"':''}><nav class="bin" aria-label="Sezioni"><strong>Studio Demo</strong>${VO.map(([k,t])=>`<button class="${k=='oggi'?'giu':''}" data-a="voce" data-k="${k}" ${S.voce==k?'aria-current="page"':''}>${t}${k=='richieste'&&att?`<b>${att}</b>`:''}</button>`).join('')}<time>lunedì ${it(OGGI)}</time></nav><main>${V[S.voce]()}</main>${S.voce=='oggi'?'':`<aside aria-label="Dettaglio" class="${p?'':'niente'}">${p||'<p class="vuoto" style="padding-top:28px">Scegli una riga.</p>'}</aside>`}</div>`;
+ segna();
+ if(foc){const t=$(foc);t&&t.focus({preventScroll:true})}
+}
+function segna(){document.querySelectorAll('.qui').forEach(x=>x.classList.remove('qui'));const [t,q]=passo();$('guida').innerHTML='Dati inventati. '+t;const n=q&&document.querySelector(q);if(n){n.classList.add('qui');const b=n.closest('.bin');if(b)b.scrollLeft=n.offsetLeft-20}
+ document.documentElement.style.setProperty('--alta',document.querySelector('.fascia').offsetHeight+'px')}
+const su=()=>scrollTo(0,0);
+const A={
+ chi(k){S.chi=k;S.sel='';S.form=false;draw('tit');su()},voce(k){S.voce=k;S.sel='';S.cli='';if(k=='oggi')S.oggiVisto=true;draw('tit');su()},
+ filtro(k){S.filtro=k;draw()},tab(k){S.tab=k;S.sel='';draw()},cli(k){S.cli=k;S.tab='scad';S.sel='';draw('tit');su()},indietro(){S.cli='';S.sel='';draw('tit')},
+ sel(k){S.sel=k;draw('ptit')},chiudi(){const k=S.sel;S.sel='';S.letto=false;draw();document.querySelector(`[data-a=sel][data-k="${CSS.escape(k)}"]`)?.focus()},
+ spunta(k){const x=S.scad.find(y=>y.id==k);x.f=!x.f;x.da='';draw()},
+ nuova(){S.form=true;draw('tit');su()},annulla(){S.form=false;draw('tit')},
+ unilav(k){S.scad.find(y=>y.id==k).f=true;draw('ptit')},quiet(k){const x=S.scad.find(y=>y.id==k);x.f=true;x.da='Dott.ssa Marini';draw('tit')},
+ aprireq(k){S.voce='richieste';S.sel=k;draw('ptit')},nuovocli(){S.sel='nuovocli';S.letto=false;draw('ptit')},leggi(){S.letto=true;draw('dfine')},
+ invita(k){S.inviti[k]=1;draw('ptit')},chiudimese(){S.chiusi[S.cli]=!S.chiusi[S.cli];draw()},ricomincia(){S=NUOVO();draw('tit');su()}};
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,k=b.dataset.k;A[a](k);if(['spunta','filtro','tab','chiudimese'].includes(a))document.querySelector(`[data-a=${a}]${k?`[data-k="${CSS.escape(k)}"]`:''}`)?.focus({preventScroll:true})});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.id=='segue'){S.scad.find(x=>x.id==t.dataset.k).chi=t.value;draw();$('segue').focus()}if(t.id=='liv'){S.req.find(x=>x.id==S.sel).liv=t.value;segna()}});
+document.addEventListener('keydown',ev=>{if(ev.key=='Escape'&&S.sel)A.chiudi()});
+document.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target.dataset.f,v=i=>$(i).value.trim();
+ if(f=='assunzione'){if(v('fine')&&v('fine')<v('dal')){$('fine').setCustomValidity('L\'ultimo giorno viene prima del primo.');$('fine').reportValidity();return}
+  S.req.push({id:'r'+(S.req.length+1),cognome:v('cognome'),nome:v('nome'),cf:v('cf').toUpperCase(),dal:v('dal'),fine:v('fine'),mans:v('mans'),or:v('or')});S.form=false;draw('tit');su()}
+ if(f=='conferma'){const r=S.req.find(x=>x.id==S.sel),g=piu(r.dal,-1),p=persona(r),n=(t,nb,d,chi='studio')=>({id:r.id+'-'+t,c:'alfa',t,r:r.id,nb,n:nb+': '+p,d,chi});r.ok=true;r.liv=v('liv');
+  S.scad.push(n('unilav','UniLav di assunzione',g),n('contratto','Contratto con informativa',g),n('visita','Visita medica preventiva',g,'riva'),n('formazione','Formazione sulla sicurezza',r.dal,'sala'));
+  S.dip.alfa.push(D(p,r.dal,r.fine,r.or));S.dip.alfa.sort((a,b)=>a.nome.localeCompare(b.nome));
+  S.reg.alfa.unshift([OGGI,'Assunzione di '+p,`dal ${it(r.dal)}, livello ${r.liv}. Chiesta dall'azienda, confermata dallo studio`]);draw('ptit')}
+ if(f=='delta'){const N=['Amato Livia','Basile Omar','Caruso Tea','Donati Elio','Esposito Ada','Gatti Bruno','Marino Zoe','Moretti Gaia','Pace Igor','Riva Nora','Sanna Ezio','Villa Mina'];
+  S.clienti.delta={n:'Delta Ristorazione Srl',ced:0,flusso:0};S.dip.delta=N.map(n=>D(n,'2025-01-01',n=='Moretti Gaia'?v('dfine'):''));S.reg.delta=[[OGGI,'Dipendenti già in forza','12 persone, dal flusso UniEmens di novembre']];S.scad.push(...mensili('delta'));S.letto=false;S.sel='';S.cli='delta';S.tab='dip';draw('tit')}
+});
+document.addEventListener('input',ev=>{if(ev.target.id=='fine'||ev.target.id=='dal')$('fine')?.setCustomValidity('')});
+const h=self.claude?.hot;h?.snapshot?.(()=>S);
+const via=d=>{if(d&&d.scad)S=d;draw()};h?.ready?h.ready(via):via(h?.data);
+addEventListener('resize',segna);
+}</script></body></html>
