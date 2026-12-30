@@ -72,11 +72,11 @@ img { display: block; max-width: 100%; height: auto; }
 .demo { padding-block: clamp(64px, 9vw, 128px); }
 .capo { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: clamp(28px, 4vw, 52px); }
 .capo h2 { max-width: 12em; }
-.scrivanie { display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); gap: 28px; }
+.scrivanie { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); gap: 28px; }
 .scrivanie a { display: flex; flex-direction: column; text-decoration: none; }
 .scrivanie a:first-child { grid-row: span 2; }
 .scrivanie img { width: 100%; border: 1px solid var(--filo); border-radius: 8px; transition: border-color .15s; }
-.scrivanie a:first-child img { flex: 1; object-fit: cover; object-position: right top; }
+
 .scrivanie a:hover img { border-color: var(--blu); }
 .scrivanie span { padding-top: 10px; }
 .scrivanie b { font-weight: 700; }
