@@ -1,6 +1,6 @@
-/* Giallo = letto dal programma. Blu = confermato dallo studio. Rosso = da sistemare. Nessun altro uso. */
+/* Inchiostro = scadenza fissa del mese. Giallo = letto dal programma. Blu = confermato dallo studio. Rosso = da sistemare. Nessun altro uso. */
 @font-face { font-family: Archivo; src: url(/font/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
-:root { --ink: #161b26; --tenue: #5d6575; --filo: #dfe3ea; --blu: #2541b2; --notte: #1b3190; --giallo: #ffd84d; --rosso: #b3261e; --lato: clamp(16px, 4vw, 56px); }
+:root { --ink: #161b26; --tenue: #5d6575; --filo: #dfe3ea; --riga: #bcc4d3; --blu: #2541b2; --notte: #1b3190; --giallo: #ffd84d; --rosso: #b3261e; --lato: clamp(16px, 4vw, 56px); }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; }
 body { margin: 0; color: var(--ink); background: #fff; font: 17px/1.5 Archivo, system-ui, sans-serif; overflow-x: clip; }
@@ -38,6 +38,7 @@ img { display: block; max-width: 100%; height: auto; }
 .posto:nth-child(3) .foglio { transform: rotate(-.4deg) translateX(-3px); }
 .posto .foglio:hover:enabled { transform: translateY(-3px); }
 .foglio b { display: block; font-weight: 700; font-size: 18px; }
+.foglio i { margin-left: 6px; font-style: normal; font-weight: 500; font-size: 16px; color: var(--tenue); }
 .foglio span { display: block; margin-top: 3px; font-size: 16px; line-height: 1.6; }
 .foglio mark { background: var(--giallo); color: inherit; padding: 1px 4px; border-radius: 2px; white-space: nowrap; }
 .foglio:disabled { cursor: default; opacity: .5; color: var(--ink); }
@@ -58,26 +59,34 @@ img { display: block; max-width: 100%; height: auto; }
 .prova .calendario.sopra { outline: 4px solid var(--giallo); outline-offset: 0; }
 
 /* il calendario */
-.calendario { border-radius: 6px; background: #fff; color: var(--ink); box-shadow: 0 30px 60px -30px rgb(8 16 60 / .8); overflow: hidden; }
-.mese { padding: 18px 20px 12px; font-weight: 750; font-stretch: 88%; font-size: clamp(26px, 2.8vw, 38px); line-height: 1; letter-spacing: -.02em; }
+.calendario { border: 2px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); box-shadow: 0 30px 60px -30px rgb(8 16 60 / .8); overflow: hidden; }
+.cima { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 12px 10px 18px; background: var(--ink); color: #fff; }
+.clienti { display: flex; gap: 2px; }
+.clienti button { min-height: 44px; padding: 0 13px; border: 0; border-radius: 6px; background: none; color: #fff; font: 600 16px Archivo, system-ui, sans-serif; cursor: pointer; }
+.clienti button:hover { background: #333b4d; }
+.clienti button[aria-pressed=true] { background: #fff; color: var(--ink); }
+.mese { font-weight: 750; font-stretch: 88%; font-size: clamp(26px, 2.8vw, 38px); line-height: 1; letter-spacing: -.02em; }
 .griglia { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
-.griglia > li { min-height: 86px; padding: 6px 5px 5px; border-top: 1px solid var(--filo); border-left: 1px solid var(--filo); }
+.griglia > li { min-height: 86px; padding: 6px 5px 5px; border-top: 1px solid var(--riga); border-left: 1px solid var(--riga); }
 .griglia > li:nth-child(7n + 1) { border-left: 0; }
-.griglia .nome { min-height: 0; padding: 4px 8px 6px; border: 0; color: var(--tenue); font-size: 14px; }
+.griglia .nome { min-height: 0; padding: 8px 8px 6px; border: 0; color: var(--tenue); font-size: 14px; }
 .num { display: block; padding-left: 4px; font-weight: 650; font-size: 17px; line-height: 1.25; }
 .festa .num { color: #8a92a3; }
-.segno { display: block; margin-top: 3px; padding: 3px 5px; border-radius: 3px; font-size: 13px; line-height: 1.2; font-weight: 600; font-stretch: 86%; white-space: nowrap; overflow: hidden; }
-.fisso { color: var(--tenue); font-weight: 500; }
+.segno { display: block; margin-top: 3px; padding: 3px 5px; border-radius: 3px; font-size: 14px; line-height: 1.2; font-weight: 650; font-stretch: 86%; white-space: nowrap; overflow: hidden; }
+.segno[hidden] { display: none; }
+.fisso { background: var(--ink); color: #fff; }
 .letto { background: var(--giallo); animation: posa .32s cubic-bezier(.2, 1.4, .4, 1) backwards; }
 .fatto { background: var(--blu); color: #fff; }
 .guaio { background: var(--rosso); color: #fff; }
 @keyframes posa { from { opacity: 0; transform: translateY(-14px) scale(1.15); } }
-.esito { display: flex; align-items: center; gap: 20px; min-height: 104px; padding: 16px 20px; border-top: 1px solid var(--filo); }
+.esito { display: flex; align-items: center; gap: 20px; min-height: 104px; padding: 16px 20px; border-top: 2px solid var(--ink); background: #e9edfb; font-size: 18px; }
+.esito.letto { background: var(--giallo); animation: none; }
+.esito.fatto { background: var(--blu); color: #fff; }
 .azioni { display: flex; align-items: center; gap: 18px; }
 .esito p { flex: 1; line-height: 1.4; }
-.esito p b { display: block; }
-.esito .rosso { color: var(--rosso); font-weight: 600; }
-.esito .via { padding: 0; min-height: 44px; border: 0; background: none; color: var(--blu); font: 600 16px Archivo, system-ui, sans-serif; cursor: pointer; }
+.esito p b { display: block; font-size: 20px; }
+.esito .rosso { display: inline-block; padding: 0 7px; border-radius: 3px; background: var(--rosso); color: #fff; font-weight: 600; }
+.esito .via { padding: 0; min-height: 44px; border: 0; background: none; color: inherit; font: 600 16px Archivo, system-ui, sans-serif; cursor: pointer; }
 .nota { grid-column: 2; margin-top: -18px; font-size: 14px; color: #d3dbf8; }
 
 /* demo */
@@ -127,13 +136,12 @@ footer img { width: 132px; margin-right: auto; }
   .testata nav a:not(.bottone) { display: none; }
   .foglio b { font-size: 17px; }
   .foglio span { font-size: 15px; margin-top: 0; }
-  .mese { padding: 14px 14px 8px; }
-  .griglia > li { min-height: 46px; padding: 3px; }
+  .cima { padding: 12px 8px 8px; }
+  .mese { width: 100%; padding-left: 6px; }
+  .griglia > li { min-height: 60px; padding: 3px 2px; }
   .griglia .nome { padding: 2px 6px 4px; }
   .num { font-size: 15px; }
-  .segno { height: 12px; margin-top: 2px; padding: 0; font-size: 0; }
-  .segno + .segno:not(.guaio), .segno:has(+ .guaio) { display: none; }
-  .fisso { background: var(--filo); }
+  .segno { margin-top: 2px; padding: 1px 2px; font-size: 11.5px; font-stretch: 64%; }
   .esito { min-height: 164px; padding: 14px; flex-direction: column; align-items: stretch; gap: 12px; }
 }
 @media (pointer: coarse) {

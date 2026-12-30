@@ -27,15 +27,15 @@
       <h1>Prendi un’assunzione. Mettila su gennaio.</h1>
       <p class="sotto">Consulente360 legge la richiesta del cliente e segna le scadenze. Tu confermi.</p>
       <div class="fogli" id="fogli">
-        <div class="posto"><button class="foglio" type="button" data-n="0"><b>Assunzione</b><span><mark>Mario Rossi</mark> dal <mark>13 gennaio</mark> al <mark>12 luglio</mark></span></button></div>
-        <div class="posto"><button class="foglio" type="button" data-n="1"><b>Dimissioni</b><span><mark>Laura Bianchi</mark>, ultimo giorno <mark>15 gennaio</mark></span></button></div>
-        <div class="posto"><button class="foglio" type="button" data-n="2"><b>Proroga</b><span><mark>Giuseppe Verdi</mark> dal <mark>21 gennaio</mark> al <mark>20 luglio</mark></span></button></div>
+        <div class="posto"><button class="foglio" type="button" data-n="0"><b>Assunzione <i>Alfa Meccanica</i></b><span><mark>Mario Rossi</mark> dal <mark>13 gennaio</mark> al <mark>12 luglio</mark></span></button></div>
+        <div class="posto"><button class="foglio" type="button" data-n="1"><b>Dimissioni <i>Beta Servizi</i></b><span><mark>Laura Bianchi</mark>, ultimo giorno <mark>15 gennaio</mark></span></button></div>
+        <div class="posto"><button class="foglio" type="button" data-n="2"><b>Proroga <i>Gamma Bottega</i></b><span><mark>Giuseppe Verdi</mark> dal <mark>21 gennaio</mark> al <mark>20 luglio</mark></span></button></div>
       </div>
     </div>
     <section class="calendario" id="calendario" aria-label="Calendario di gennaio 2027">
-      <p class="mese">Gennaio 2027</p>
+      <div class="cima"><p class="mese">Gennaio 2027</p><div class="clienti" id="clienti" role="group" aria-label="Scadenze di"></div></div>
       <ol class="griglia" id="griglia"></ol>
-      <div class="esito"><p id="esito" role="status">Trascina un foglio sul calendario, o toccalo.</p><div class="azioni" id="azioni"></div></div>
+      <div class="esito" id="fascia"><p id="esito" role="status">Trascina un foglio sul calendario, o toccalo.</p><div class="azioni" id="azioni"></div></div>
     </section>
     <p class="nota">Nomi inventati. Le scadenze sono quelle che il programma calcola per questi tre casi.</p>
   </main>
@@ -47,7 +47,7 @@
     <a class="bottone" href="/demo/">Apri la demo</a>
   </div>
   <div class="scrivanie">
-    <a href="/demo/"><img src="/img/studio.webp" width="1700" height="1000" alt="La richiesta di assunzione da confermare, con le scadenze in giallo sul calendario" loading="lazy"><span><b>Studio.</b> Controlli, confermi e le scadenze sono sul calendario.</span></a>
+    <a href="/demo/"><img src="/img/studio.webp" width="1700" height="1000" alt="La richiesta di assunzione da confermare, con le scadenze in giallo sul calendario" loading="lazy"><span><b>Studio.</b> Lo scadenzario di ogni cliente, e quello di tutti insieme.</span></a>
     <a href="/demo/"><img src="/img/azienda.webp" width="1100" height="747" alt="Il modulo con cui l'azienda chiede un'assunzione" loading="lazy"><span><b>Azienda, in progetto.</b> Chiede un'assunzione senza telefonarti.</span></a>
     <a href="/demo/"><img src="/img/commercialista.webp" width="1100" height="474" alt="Le scadenze viste dal commercialista" loading="lazy"><span><b>Commercialista, in progetto.</b> Vede i suoi F24 e basta.</span></a>
   </div>
